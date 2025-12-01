@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Architecture: Music Visualizer</title>
+    <style>
+        :root {
+            /* Light Theme Palette */
+            --bg-color: #f8f9fa;
+            --text-main: #2d3436;
+            --text-secondary: #636e72;
+            --accent-primary: #6c5ce7; /* Soft Purple */
+            --accent-secondary: #00b894; /* Mint Green */
+            --card-bg: #ffffff;
+            --code-bg: #f1f2f6;
+            --code-text: #2d3436;
+            --border-color: #dfe6e9;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            background-image: radial-gradient(#e1e1e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            color: var(--text-main);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        /* --- LAYOUT --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        h2 {
+            color: var(--accent-primary);
+            font-size: 1.5rem;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* --- CARDS --- */
+        .step-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(108, 92, 231, 0.1);
+            border-color: var(--accent-primary);
+        }
+
+        /* --- CODE BLOCKS --- */
+        pre {
+            background-color: var(--code-bg);
+            padding: 1.2rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            border-left: 4px solid var(--accent-primary);
+            font-size: 0.9rem;
+        }
+
+        code {
+            font-family: 'SF Mono', 'Consolas', 'Menlo', monospace;
+            color: #d63031; /* Red for inline code */
+            background: rgba(214, 48, 49, 0.1);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: transparent;
+            color: var(--code-text);
+            padding: 0;
+        }
+
+        /* --- DIAGRAMS --- */
+        .diagram-container {
+            background: #ffffff;
+            height: 180px;
+            width: 100%;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Grid background for diagrams */
+            background-image: linear-gradient(#f0f0f0 1px, transparent 1px),
+            linear-gradient(90deg, #f0f0f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .math-block {
+            background: #fff8e1; /* Light yellow note */
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #fdcb6e;
+            color: #5d4037;
+            font-family: 'Georgia', serif;
+            margin-top: 1rem;
+        }
+
+        /* --- ANIMATIONS (Adapted for Light Mode) --- */
+        
+        /* Wave Animation */
+        .sine-wave {
+            stroke: var(--accent-primary);
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawWave 4s infinite linear;
+            filter: drop-shadow(0 4px 6px rgba(108, 92, 231, 0.3));
+        }
+
+        @keyframes drawWave {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Bars Animation */
+        .bars-viz {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            height: 100px;
+        }
+
+        .bar {
+            width: 12px;
+            background-color: var(--accent-secondary);
+            border-radius: 4px 4px 0 0;
+            animation: dance 0.6s infinite alternate ease-in-out;
+        }
+
+        @keyframes dance {
+            from { height: 15px; opacity: 0.6; }
+            to { height: 80px; opacity: 1; }
+        }
+
+        /* Floating Badge */
+        .badge {
+            background: var(--accent-primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="badge">Documentation</span>
+        <h1>Behind the Code</h1>
+        <p>How Python converts Audio Files into Visual Data</p>
+    </header>
+
+    <div class="container">
+
+        <!-- STEP 1 -->
+        <section class="step-card">
+            <h2>1. The Hunt: File Discovery</h2>
+            <p>Before visualization begins, the program must locate content. The <code>os</code> module bridges your Python script with the Operating System's file explorer.</p>
+            
+            <pre><code>def load_songs(self):
+    # List comprehension to filter files
+    return sorted([f for f in os.listdir("songs") if f.endswith(".wav")])</code></pre>
+
+            <p><strong>The Logic Flow:</strong></p>
+            <ol>
+                <li>Access the <code>"songs"</code> directory.</li>
+                <li>Iterate through every filename found.</li>
+                <li>Discard anything that is not a <code>.wav</code> file.</li>
+            </ol>
+            
+            <div class="diagram-container">
+                <div style="font-family: monospace; color: var(--text-main); font-size: 0.9rem;">
+                    <span style="color:var(--accent-primary)">📁 songs/</span><br>
+                    │<br>
+                    ├── 🎵 <span style="font-weight:bold">track_01.wav</span> <span style="color:var(--accent-secondary)">✔ Loaded</span><br>
+                    ├── 📝 <span style="color:#b2bec3">lyrics.txt</span> <span style="color:#d63031; opacity:0.6;">✘ Ignored</span><br>
+                    └── 🎵 <span style="font-weight:bold">track_02.wav</span> <span style="color:var(--accent-secondary)">✔ Loaded</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step-card">
+            <h2>2. Digital Audio & Buffering</h2>
+            <p>Audio is heavy. A standard song contains millions of data points. We cannot process it all at once in real-time. We use a technique called <strong>Chunking</strong>.</p>
+            
+            <pre><code>CHUNK = 2048  # Samples processed per frame</code></pre>
+
+            <p>The <code>audio_callback</code> function acts like a conveyor belt, requesting exactly 2048 samples whenever the speakers are ready for more data.</p>
+            
+            <div class="diagram-container">
+                <svg width="600" height="150">
+                    <!-- Audio Wave Line -->
+                    <path d="M0,75 Q50,25 100,75 T200,75 T300,75 T400,75" stroke="#b2bec3" fill="none" stroke-width="2"/>
+                    
+                    <!-- The Chunk Highlight -->
+                    <rect x="200" y="20" width="100" height="110" fill="rgba(108, 92, 231, 0.1)" stroke="var(--accent-primary)" stroke-width="2" stroke-dasharray="6,4" rx="4" />
+                    
+                    <text x="215" y="15" fill="var(--accent-primary)" font-family="sans-serif" font-weight="bold" font-size="12">Active Chunk</text>
+                    <text x="220" y="145" fill="#636e72" font-family="sans-serif" font-size="11">2048 Samples</text>
+                </svg>
+            </div>
+            
+            <div class="math-block">
+                <strong>Why 2048?</strong><br>
+                It's a power of 2 ($2^{11}$). The FFT algorithm (Fast Fourier Transform) runs significantly faster on arrays sized to powers of two.
+            </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="step-card">
+            <h2>3. The Algorithm: Fast Fourier Transform</h2>
+            <p>This is the core mathematical operation. Audio starts in the <strong>Time Domain</strong> (air pressure changes over time). We need to convert it to the <strong>Frequency Domain</strong> (loudness of specific pitches).</p>
+
+            <pre><code># Apply Windowing to smooth edges
+windowed = raw_data * np.hanning(CHUNK)
+
+# Calculate FFT
+fft_complex = fft(windowed)
+fft_mag = np.abs(fft_complex)[:CHUNK // 2]</code></pre>
+
+            <h3>Visualizing the Transformation</h3>
+            <p>Think of it as un-baking a cake to find out exactly how much sugar, flour, and eggs were used.</p>
+
+            <div class="diagram-container">
+                <div style="display:flex; justify-content:space-evenly; width:100%; align-items:center;">
+                    <div style="text-align:center;">
+                        <!-- Input Wave -->
+                        <svg width="80" height="50">
+                            <path d="M0,25 Q10,0 20,25 T40,25 T60,25 T80,25" stroke="#2d3436" fill="none" stroke-width="2"/>
+                        </svg>
+                        <br><small style="color:var(--text-secondary)">Time Domain</small>
+                    </div>
+                    
+                    <div style="font-weight:bold; color:var(--accent-primary); background:#eee; padding:5px 10px; border-radius:4px;">FFT ➔</div>
+                    
+                    <div style="text-align:center;">
+                        <!-- Frequency Bars -->
+                        <div style="display:flex; align-items:flex-end; gap:3px; height:50px;">
+                            <div style="width:8px; height:40px; background:var(--accent-secondary);"></div>
+                            <div style="width:8px; height:15px; background:var(--accent-secondary);"></div>
+                            <div style="width:8px; height:30px; background:var(--accent-secondary);"></div>
+                            <div style="width:8px; height:10px; background:var(--accent-secondary);"></div>
+                        </div>
+                        <br><small style="color:var(--text-secondary)">Frequency Domain</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="step-card">
+            <h2>4. Rendering: Coordinate Systems</h2>
+            <p>Once we have the data, we draw it. The code supports two distinct geometric projections.</p>
+
+            <h3>Cartesian (Standard Bars)</h3>
+            <p>A simple mapping where $x$ is the frequency index and $y$ is the amplitude.</p>
+
+            <h3>Polar (Circular Mode)</h3>
+            <p>To create the circular visualizer, we use trigonometry to wrap the data around a center point.</p>
+            
+            <div class="diagram-container">
+               <svg width="200" height="150" viewBox="-100 -75 200 150">
+                   <!-- Circle outline -->
+                   <circle cx="0" cy="0" r="40" stroke="#dfe6e9" stroke-width="2" fill="none" />
+                   
+                   <!-- Radius Line -->
+                   <line x1="0" y1="0" x2="28" y2="28" stroke="var(--accent-primary)" stroke-width="2" />
+                   
+                   <!-- Angle Arc -->
+                   <path d="M15,0 A15,15 0 0,1 12,9" stroke="#b2bec3" fill="none" />
+                   
+                   <!-- Label -->
+                   <text x="35" y="40" fill="var(--text-main)" font-size="12" font-weight="bold">Point (x, y)</text>
+               </svg>
+            </div>
+
+            <div class="math-block">
+                <strong>Polar Formula:</strong><br>
+                <code>x = center_x + radius * cos(angle)</code><br>
+                <code>y = center_y + radius * sin(angle)</code>
+            </div>
+        </section>
+
+        <!-- STEP 5 -->
+        <section class="step-card">
+            <h2>5. Polish: Particles & Interaction</h2>
+            <p>Raw data looks jittery. The code adds "physics" to make it feel organic.</p>
+            
+            <ul>
+                <li><strong>Smoothing:</strong> Bars don't jump instantly; they slide to their new height using a weighted average.</li>
+                <li><strong>Beat Detection:</strong> The code monitors the lowest frequencies (Bass). If they exceed a threshold, particles are spawned.</li>
+            </ul>
+
+            <pre><code># Simple smoothing logic
+current_height += (target_height - current_height) * 0.2</code></pre>
+        </section>
+
+    </div>
+
+    <footer style="text-align: center; padding: 3rem; color: var(--text-secondary); background:white; border-top:1px solid var(--border-color);">
+        <p style="font-size: 0.9rem;">&copy; Generated by Gemini • Technical Documentation Theme</p>
+    </footer>
+
+</body>
+</html>
