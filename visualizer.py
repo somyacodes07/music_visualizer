@@ -353,9 +353,6 @@ class MusicVisualizer:
             self.screen.blit(bg, (rect.x - 20, rect.y - 10))
             self.screen.blit(surf, rect)
 
-    # -------------------------------
-    # MAIN LOOP
-    # -------------------------------
 
     def run(self):
         running = True
